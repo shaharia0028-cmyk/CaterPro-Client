@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/* CaterPro identity: "The Printed Menu" */
+:root {
+  --paper: #fbf6ec;
+  --linen: #f2e9d8;
+  --parchment: #d9cbb0;
+  --ink: #231a17;
+  --pomegranate: #7a1f2b;
+  --cardamom: #2f4b3a;
+  --saffron: #e0a526;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-linen: var(--linen);
+  --color-parchment: var(--parchment);
+  --color-ink: var(--ink);
+  --color-pomegranate: var(--pomegranate);
+  --color-cardamom: var(--cardamom);
+  --color-saffron: var(--saffron);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --radius-card: 8px;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+}
+
+/* Reusable pieces (in the components layer so utility classes can override them) */
+@layer components {
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-card);
+  background: var(--pomegranate);
+  color: var(--paper);
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  transition: background 0.15s, transform 0.15s;
+}
+.btn-primary:hover { background: #5f1822; }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--parchment);
+  background: white;
+  padding: 0.625rem 1.25rem;
+  font-weight: 600;
+  transition: background 0.15s;
+}
+.btn-outline:hover { background: var(--linen); }
+
+.field {
+  width: 100%;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--parchment);
+  background: white;
+  padding: 0.625rem 0.875rem;
+  outline: none;
+}
+.field:focus { border-color: var(--pomegranate); box-shadow: 0 0 0 3px rgba(122, 31, 43, 0.15); }
+
+}
+
+/* Printed-menu details */
+@layer components {
+.leader {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.leader-dots {
+  flex: 1;
+  border-bottom: 2px dotted var(--parchment);
+  transform: translateY(-3px);
+}
+.ornament {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--saffron);
+}
+.ornament::before,
+.ornament::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--parchment);
+}
+}
