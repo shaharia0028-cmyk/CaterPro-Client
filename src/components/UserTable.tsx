@@ -1,0 +1,63 @@
+import ActiveToggle from "./ActiveToggle";
+
+export interface UserRow {
+  _id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  isActive?: boolean;
+  createdAt?: string;
+  businessName?: string;
+  packageCount?: number;
+}
+
+export default function UserTable({ rows, showBusiness = false }: { rows: UserRow[]; showBusiness?: boolean }) {
+  if (!rows.length) {
+    return (
+      <div className="rounded-[var(--radius-card)] border border-dashed border-parchment p-10 text-center text-ink/60">
+        Nothing to show yet.
+      </div>
+    );
+  }
+  return (
+    <div className="overflow-x-auto rounded-[var(--radius-card)] border border-parchment bg-white">
+      <table className="w-full text-left text-sm">
+        <thead className="bg-linen text-xs uppercase tracking-wide text-ink/70">
+          <tr>
+            <th className="px-4 py-3">Name</th>
+            <th className="px-4 py-3">Email</th>
+            {showBusiness && <th className="px-4 py-3">Business</th>}
+            {showBusiness && <th className="px-4 py-3">Packages</th>}
+            <th className="px-4 py-3">Status</th>
+            <th className="px-4 py-3 text-right">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((u) => {
+            const active = u.isActive !== false;
+            return (
+              <tr key={u._id} className="border-t border-parchment">
+                <td className="px-4 py-3 font-medium">{u.name}</td>
+                <td className="px-4 py-3">{u.email}</td>
+                {showBusiness && <td className="px-4 py-3">{u.businessName ?? "-"}</td>}
+                {showBusiness && <td className="px-4 py-3">{u.packageCount ?? 0}</td>}
+                <td className="px-4 py-3">
+                  <span
+                    className={`rounded px-2 py-0.5 text-xs font-semibold ${
+                      active ? "bg-cardamom/15 text-cardamom" : "bg-pomegranate/15 text-pomegranate"
+                    }`}
+                  >
+                    {active ? "Active" : "Inactive"}
+                  </span>
+                </td>
+                <td className="px-4 py-3 text-right">
+                  <ActiveToggle userId={u._id} isActive={active} name={u.name} />
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
