@@ -1,0 +1,57 @@
+import Link from "next/link";
+import ChatWidget from "@/components/ChatWidget";
+import DashboardNav, { type NavItem } from "@/components/DashboardNav";
+import NotificationBell from "@/components/NotificationBell";
+import SignOutButton from "@/components/SignOutButton";
+import { requireRole, type Role } from "@/lib/session";
+
+const NAV: Record<Role, NavItem[]> = {
+  admin: [
+    { href: "/dashboard/admin", label: "Overview" },
+    { href: "/dashboard/admin/managers", label: "Managers" },
+    { href: "/dashboard/admin/customers", label: "Customers" },
+    { href: "/dashboard/admin/categories", label: "Categories" },
+    { href: "/dashboard/admin/packages", label: "Packages" },
+    { href: "/dashboard/admin/bookings", label: "Bookings" },
+    { href: "/dashboard/admin/transactions", label: "Transactions" },
+    { href: "/dashboard/profile", label: "Profile" },
+  ],
+  manager: [
+    { href: "/dashboard/manager", label: "Overview" },
+    { href: "/dashboard/manager/packages", label: "My packages" },
+    { href: "/dashboard/manager/bookings", label: "Booking requests" },
+    { href: "/dashboard/manager/payments", label: "Payments" },
+    { href: "/dashboard/profile", label: "Profile" },
+  ],
+  customer: [
+    { href: "/dashboard/customer", label: "Overview" },
+    { href: "/dashboard/customer/bookings", label: "My bookings" },
+    { href: "/dashboard/customer/payments", label: "Payments" },
+    { href: "/packages", label: "Browse packages" },
+    { href: "/dashboard/profile", label: "Profile" },
+  ],
+};
+
+export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
+  const { user, role } = await requireRole(); // any signed-in, active user
+  return (
+    <div className="flex min-h-screen flex-col md:flex-row">
+      <aside className="bg-pomegranate p-4 text-paper md:w-60 md:shrink-0">
+        <Link href="/" className="mb-4 block font-serif text-2xl font-semibold">CaterPro</Link>
+        <DashboardNav items={NAV[role]} />
+      </aside>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center justify-end gap-4 border-b border-parchment bg-linen px-6 py-3 text-sm">
+          <NotificationBell bookingsPath={`/dashboard/${role}/bookings`} />
+          <Link href="/dashboard/profile" className="hover:underline" title="My profile">
+            {user.name}{" "}
+            <span className="rounded bg-saffron px-2 py-0.5 text-xs font-semibold capitalize text-ink">{role}</span>
+          </Link>
+          <SignOutButton />
+        </header>
+        <div className="flex-1 p-6">{children}</div>
+        {role === "customer" && <ChatWidget />}
+      </div>
+    </div>
+  );
+}
