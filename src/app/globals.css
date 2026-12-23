@@ -115,5 +115,6 @@ h1, h2, h3 {
 }
 
 /* Dashboards use the full width; forms keep their narrower limits */
-.dash-content .max-w-6xl { max-width: 100%; }
+.dash-content .max-w-6xl,
+.dash-content .max-w-5xl { max-width: 100%; }
 .dash-content .text-ink\/60 { color: color-mix(in srgb, var(--ink) 75%, transparent); }
