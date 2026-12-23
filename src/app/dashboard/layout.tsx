@@ -20,6 +20,7 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/dashboard/manager", label: "Overview" },
     { href: "/dashboard/manager/packages", label: "My packages" },
     { href: "/dashboard/manager/bookings", label: "Booking requests" },
+    { href: "/dashboard/manager/calendar", label: "Event calendar" },
     { href: "/dashboard/manager/payments", label: "Payments" },
     { href: "/dashboard/profile", label: "Profile" },
   ],
