@@ -1,4 +1,5 @@
 import Link from "next/link";
+import SiteFooter from "@/components/site/SiteFooter";
 import Img from "@/components/site/Img";
 import { serverApi } from "@/lib/api";
 import ChatWidget from "@/components/ChatWidget";
@@ -45,13 +46,20 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
     .catch(() => user.image);
 
   return (
+    <>
     <div className="flex min-h-screen flex-col md:flex-row">
-      <aside className="bg-pomegranate p-4 text-paper md:w-60 md:shrink-0">
+      <aside className="bg-pomegranate p-4 text-paper md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:self-start md:overflow-y-auto">
         <Link href="/" className="mb-4 block font-serif text-2xl font-semibold">CaterPro</Link>
         <DashboardNav items={NAV[role]} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex items-center justify-end gap-4 border-b border-parchment bg-linen px-6 py-3 text-sm">
+        <header className="sticky top-0 z-20 flex flex-wrap items-center justify-end gap-4 border-b border-parchment bg-linen px-6 py-3 text-sm">
+          <nav aria-label="Site" className="mr-auto hidden gap-4 font-medium lg:flex">
+            <Link href="/" className="hover:text-pomegranate">Home</Link>
+            <Link href="/packages" className="hover:text-pomegranate">Catering Services</Link>
+            <Link href="/about" className="hover:text-pomegranate">About Us</Link>
+            <Link href="/contact" className="hover:text-pomegranate">Contact</Link>
+          </nav>
           <NotificationBell bookingsPath={`/dashboard/${role}/bookings`} />
           <Link href="/dashboard/profile" className="flex items-center gap-2 hover:underline" title="My profile">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-parchment bg-white font-semibold text-pomegranate">
@@ -66,5 +74,9 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
         {role === "customer" && <ChatWidget />}
       </div>
     </div>
+    <div className="relative z-30 [&>footer]:mt-0">
+      <SiteFooter />
+    </div>
+    </>
   );
 }
