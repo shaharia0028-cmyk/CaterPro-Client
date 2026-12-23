@@ -20,6 +20,7 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/dashboard/manager", label: "Overview" },
     { href: "/dashboard/manager/packages", label: "My packages" },
     { href: "/dashboard/manager/bookings", label: "Booking requests" },
+    { href: "/dashboard/manager/events", label: "Confirmed events" },
     { href: "/dashboard/manager/calendar", label: "Event calendar" },
     { href: "/dashboard/manager/payments", label: "Payments" },
     { href: "/dashboard/profile", label: "Profile" },
@@ -29,7 +30,7 @@ const NAV: Record<Role, NavItem[]> = {
     { href: "/dashboard/customer/bookings", label: "My bookings" },
     { href: "/dashboard/customer/payments", label: "Payments" },
     { href: "/dashboard/customer/wishlist", label: "Wishlist" },
-    { href: "/packages", label: "Browse packages" },
+    { href: "/dashboard/customer/packages", label: "Browse packages" },
     { href: "/dashboard/profile", label: "Profile" },
   ],
 };

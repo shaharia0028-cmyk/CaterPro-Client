@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Img from "@/components/site/Img";
 import Ornament from "@/components/site/Ornament";
 import PackageCard from "@/components/site/PackageCard";
 import Reveal from "@/components/site/Reveal";
@@ -41,6 +42,10 @@ export default async function Home() {
           <p className="mt-4 max-w-md text-ink/75">
             Discover catering packages for weddings, offices and family gatherings. Request your date today and pay only after your event is completed.
           </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link href="/packages" className="btn-primary">Explore catering services</Link>
+            <Link href="/contact" className="btn-outline">Become a catering partner</Link>
+          </div>
           <form action="/packages" className="mt-6 flex max-w-md gap-2">
             <input name="search" placeholder="Try biryani, iftar, buffet..." className="field" aria-label="Search packages" />
             <button className="btn-primary shrink-0">Search</button>
@@ -62,6 +67,9 @@ export default async function Home() {
 
         {/* Decorative printed menu card */}
         <Reveal>
+          {featured[0]?.image && (
+            <Img src={featured[0].image} alt={featured[0].name} className="mb-6 aspect-[16/9] w-full rounded-[var(--radius-card)] object-cover shadow-lg" />
+          )}
           <div aria-hidden="true" className="mx-auto w-full max-w-sm rotate-1 rounded-[var(--radius-card)] border border-parchment bg-linen p-6 shadow-lg">
             <p className="text-center font-serif text-xl font-semibold text-pomegranate">Your Event Menu</p>
             <div className="my-3"><Ornament /></div>
@@ -131,6 +139,16 @@ export default async function Home() {
           </div>
         </section>
       )}
+
+      {/* Why choose us */}
+      <section className="mx-auto mt-10 max-w-6xl px-4">
+        <h2 className="text-center text-3xl font-semibold">Why choose CaterPro?</h2>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          {["Verified catering partners", "Flexible catering packages", "Transparent pricing", "Easy booking management", "Secure online payments"].map((t) => (
+            <p key={t} className="rounded-[var(--radius-card)] border border-parchment bg-white p-5 text-center font-semibold text-cardamom">{t}</p>
+          ))}
+        </div>
+      </section>
 
       {/* How it works */}
       <section className="mt-10 bg-linen py-14">
