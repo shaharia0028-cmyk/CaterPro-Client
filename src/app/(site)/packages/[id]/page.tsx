@@ -8,6 +8,8 @@ import Img from "@/components/site/Img";
 import Ornament from "@/components/site/Ornament";
 import { ApiError, publicGet } from "@/lib/public-api";
 import { getSession } from "@/lib/session";
+import WishlistButton from "@/components/WishlistButton";
+import { serverApi } from "@/lib/api";
 import Stars from "@/components/Stars";
 import { formatDate } from "@/lib/format";
 import { FOOD_CATEGORIES, type PackageDetail, type ReviewItem } from "@/lib/types";
@@ -43,6 +45,11 @@ export default async function PackageDetailsPage({ params }: PageProps<"/package
     : role === "customer"
       ? { label: "Request this package", href: bookPath }
       : { label: "Request this package", note: "Only customer accounts can send booking requests." };
+
+  const wishlist =
+    session && role === "customer"
+      ? await serverApi<{ data: { saved: boolean } }>(`/wishlist/${pkg._id}`).catch(() => null)
+      : null;
 
   const caterer = pkg.manager?.businessName ?? pkg.manager?.name;
   const groups = FOOD_CATEGORIES.map((cat) => ({
@@ -134,6 +141,11 @@ export default async function PackageDetailsPage({ params }: PageProps<"/package
         <aside>
           <div className="lg:sticky lg:top-24">
             <GuestEstimator price={pkg.pricePerPerson} minGuests={pkg.minGuests} cta={cta} />
+            {wishlist && (
+              <div className="mt-3">
+                <WishlistButton key={pkg._id} packageId={pkg._id} initialSaved={wishlist.data.saved} />
+              </div>
+            )}
           </div>
         </aside>
       </div>
