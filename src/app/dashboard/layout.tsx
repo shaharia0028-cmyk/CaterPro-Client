@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Img from "@/components/site/Img";
+import { serverApi } from "@/lib/api";
 import ChatWidget from "@/components/ChatWidget";
 import DashboardNav, { type NavItem } from "@/components/DashboardNav";
 import NotificationBell from "@/components/NotificationBell";
@@ -37,6 +39,11 @@ const NAV: Record<Role, NavItem[]> = {
 
 export default async function DashboardLayout({ children }: LayoutProps<"/dashboard">) {
   const { user, role } = await requireRole(); // any signed-in, active user
+  // Read the saved image from the API: the session cookie can be a few minutes out of date.
+  const image = await serverApi<{ data: { image?: string } }>("/profile")
+    .then((r) => r.data.image)
+    .catch(() => user.image);
+
   return (
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="bg-pomegranate p-4 text-paper md:w-60 md:shrink-0">
@@ -46,7 +53,10 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center justify-end gap-4 border-b border-parchment bg-linen px-6 py-3 text-sm">
           <NotificationBell bookingsPath={`/dashboard/${role}/bookings`} />
-          <Link href="/dashboard/profile" className="hover:underline" title="My profile">
+          <Link href="/dashboard/profile" className="flex items-center gap-2 hover:underline" title="My profile">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-parchment bg-white font-semibold text-pomegranate">
+              {image ? <Img src={image} alt="" className="h-full w-full object-cover" /> : user.name.charAt(0).toUpperCase()}
+            </span>
             {user.name}{" "}
             <span className="rounded bg-saffron px-2 py-0.5 text-xs font-semibold capitalize text-ink">{role}</span>
           </Link>
