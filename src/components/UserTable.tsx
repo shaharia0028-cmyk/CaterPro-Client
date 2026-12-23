@@ -1,4 +1,5 @@
 import ActiveToggle from "./ActiveToggle";
+import RoleSelect from "./RoleSelect";
 
 export interface UserRow {
   _id: string;
@@ -51,7 +52,10 @@ export default function UserTable({ rows, showBusiness = false }: { rows: UserRo
                   </span>
                 </td>
                 <td className="px-4 py-3 text-right">
-                  <ActiveToggle userId={u._id} isActive={active} name={u.name} />
+                  <div className="flex justify-end gap-2">
+                    {!showBusiness && <RoleSelect userId={u._id} name={u.name} />}
+                    <ActiveToggle userId={u._id} isActive={active} name={u.name} />
+                  </div>
                 </td>
               </tr>
             );

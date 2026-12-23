@@ -3,6 +3,7 @@ import Pagination from "@/components/Pagination";
 import { serverApi } from "@/lib/api";
 import { formatBDT, formatDate } from "@/lib/format";
 import type { BookingListItem, Pagination as PageInfo } from "@/lib/types";
+import AdminFilters from "./AdminFilters";
 import BookingFilters from "./BookingFilters";
 import { BookingBadge, PaymentBadge } from "./StatusBadge";
 
@@ -27,6 +28,13 @@ export default async function BookingsList({
   if (status) qs.set("status", status);
   if (awaitingPayment) qs.set("awaitingPayment", awaitingPayment);
   if (flagged) qs.set("flagged", flagged);
+  const extra: Record<string, string | undefined> = {};
+  if (role === "admin") {
+    for (const key of ["customer", "managerId", "date", "paymentStatus"]) {
+      extra[key] = first(searchParams[key]);
+      if (extra[key]) qs.set(key, extra[key]!);
+    }
+  }
 
   const endpoint = role === "admin" ? "/admin/bookings" : "/bookings";
   let result: { data: BookingListItem[]; pagination: PageInfo } | null = null;
@@ -56,7 +64,9 @@ export default async function BookingsList({
         flagged={flagged}
         showAwaiting={role !== "admin"}
         showFlagged={role === "admin"}
-      />
+      >
+        {role === "admin" && <AdminFilters values={extra} />}
+      </BookingFilters>
 
       {error ? (
         <p role="alert" className="rounded-[var(--radius-card)] bg-pomegranate/10 p-4 text-sm text-pomegranate">{error}</p>
@@ -102,7 +112,7 @@ export default async function BookingsList({
           </div>
           <Pagination
             basePath={basePath}
-            params={{ status, awaitingPayment, flagged }}
+            params={{ ...extra, status, awaitingPayment, flagged }}
             page={result.pagination.page}
             totalPages={result.pagination.totalPages}
           />

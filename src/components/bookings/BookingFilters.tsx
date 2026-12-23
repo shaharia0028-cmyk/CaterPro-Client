@@ -9,7 +9,9 @@ export default function BookingFilters({
   flagged,
   showAwaiting = true,
   showFlagged = false,
+  children,
 }: {
+  children?: React.ReactNode;
   basePath: string;
   status?: string;
   awaitingPayment?: string;
@@ -23,6 +25,7 @@ export default function BookingFilters({
         <option value="">All statuses</option>
         {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
       </select>
+      {children}
       {showAwaiting && (
         <label className="flex items-center gap-2 text-sm">
           <input type="checkbox" name="awaitingPayment" value="true" defaultChecked={awaitingPayment === "true"} />
