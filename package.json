@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "better-auth": "^1.7.31",
+    "jspdf": "^4.2.1",
     "mongodb": "^7.10.1",
     "motion": "^15.0.3",
     "next": "16.5.3",

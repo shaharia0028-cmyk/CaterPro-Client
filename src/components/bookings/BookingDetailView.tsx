@@ -9,6 +9,7 @@ import ReviewForm from "@/components/ReviewForm";
 import Stars from "@/components/Stars";
 import { AdminActions, CustomerActions, ManagerActions } from "./BookingActions";
 import CourseTracker from "./CourseTracker";
+import QuotationButton from "./QuotationButton";
 import { BookingBadge, PaymentBadge } from "./StatusBadge";
 
 type Role = "customer" | "manager" | "admin";
@@ -83,6 +84,12 @@ export default async function BookingDetailView({ role, id, backHref }: { role: 
         <p className="mt-4 rounded-[var(--radius-card)] bg-pomegranate/10 p-4 text-sm text-pomegranate">
           <strong>Flagged:</strong> {b.flagReason ?? "No reason given"}
         </p>
+      )}
+
+      {role === "customer" && ["Confirmed", "Preparation", "In Progress", "Completed"].includes(b.bookingStatus) && (
+        <div className="mt-4">
+          <QuotationButton booking={b} />
+        </div>
       )}
 
       <div className="mt-6 grid gap-6 md:grid-cols-2">
