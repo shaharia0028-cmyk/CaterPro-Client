@@ -89,7 +89,18 @@ export default async function PaymentsList({
                     </td>
                     {role !== "customer" && <td data-label="Customer" className="px-4 py-3">{p.customer?.name ?? "-"}</td>}
                     <td data-label="Amount" className="px-4 py-3 whitespace-nowrap">{formatBDT(p.amount)}</td>
-                    <td data-label="Transaction" className="px-4 py-3 font-mono text-xs">{p.transactionId}</td>
+                    <td data-label="Transaction" className="px-4 py-3 font-mono text-xs">
+                      {p.transactionId}
+                      <details className="mt-1 font-sans">
+                        <summary className="cursor-pointer text-pomegranate">View details</summary>
+                        <p>Method: {p.gateway}</p>
+                        <p>Amount: {formatBDT(p.amount)}</p>
+                        <p>Status: {p.status}</p>
+                        <p>Created: {formatDateTime(p.createdAt)}</p>
+                        {p.paidAt && <p>Paid: {formatDateTime(p.paidAt)}</p>}
+                        {p.customer?.email && <p>Email: {p.customer.email}</p>}
+                      </details>
+                    </td>
                     <td data-label="Status" className="px-4 py-3">
                       <PaymentBadge status={p.status} />
                       {p.note && <div className="mt-1 max-w-[16rem] text-xs text-ink/60">{p.note}</div>}

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { Card, CardTitle } from "@/components/ui/card";
 
 export const metadata: Metadata = { title: "About Us" };
 
@@ -18,13 +20,15 @@ export default function AboutPage() {
       </p>
       <div className="mt-8 grid gap-6 md:grid-cols-3">
         {VALUES.map(([title, text]) => (
-          <article key={title} className="rounded-[var(--radius-card)] border border-parchment bg-linen p-5">
-            <h2 className="text-xl font-semibold text-cardamom">{title}</h2>
+          <Card key={title} className="bg-linen">
+            <CardTitle>{title}</CardTitle>
             <p className="mt-2 text-sm text-ink/70">{text}</p>
-          </article>
+          </Card>
         ))}
       </div>
-      <Link href="/packages" className="btn-primary mt-8">Explore catering services</Link>
+      <Button asChild className="mt-8">
+        <Link href="/packages">Explore catering services</Link>
+      </Button>
     </section>
   );
 }

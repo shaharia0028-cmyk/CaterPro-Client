@@ -61,6 +61,9 @@ CaterPro is a catering service management platform: customers book packages and 
 - AI catering assistant, wishlist, PDF quotation and event calendar
 
 ## npm packages
-Dependencies: better-auth, jspdf, mongodb, motion, next, react, react-dom, server-only, sonner, zod
+Dependencies: @radix-ui/react-label, @radix-ui/react-slot, class-variance-authority, clsx, tailwind-merge, better-auth, jspdf, mongodb, motion, next, react, react-dom, server-only, sonner, zod
 
 Dev dependencies: @tailwindcss/turbopack, @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, tailwindcss, tsx, typescript
+
+## UI library
+shadcn/ui components (button, input, label, card) in `src/components/ui`, styled with the CaterPro colours.

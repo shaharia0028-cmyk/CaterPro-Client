@@ -4,6 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { signUp } from "@/lib/auth-client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import GoogleButton from "./GoogleButton";
 
 export default function RegisterForm() {
@@ -22,6 +25,7 @@ export default function RegisterForm() {
       name: String(form.get("name")),
       email: String(form.get("email")),
       password: String(form.get("password")),
+      ...{ phone: String(form.get("phone")) },
     });
     setLoading(false);
     if (error) return setError(error.message ?? "Registration failed");
@@ -33,25 +37,29 @@ export default function RegisterForm() {
     <div className="space-y-4">
       <form onSubmit={onSubmit} className="space-y-4">
         <div>
-          <label className="mb-1 block text-sm font-medium" htmlFor="name">Full name</label>
-          <input id="name" name="name" required className="field" />
+          <Label htmlFor="name">Full name</Label>
+          <Input id="name" name="name" required />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium" htmlFor="email">Email</label>
-          <input id="email" name="email" type="email" required className="field" />
+          <Label htmlFor="email">Email</Label>
+          <Input id="email" name="email" type="email" required />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium" htmlFor="password">Password</label>
-          <input id="password" name="password" type="password" required minLength={8} className="field" />
+          <Label htmlFor="phone">Phone number</Label>
+          <Input id="phone" name="phone" type="tel" required pattern="[0-9+\- ]{6,20}" />
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium" htmlFor="confirm">Confirm password</label>
-          <input id="confirm" name="confirm" type="password" required minLength={8} className="field" />
+          <Label htmlFor="password">Password</Label>
+          <Input id="password" name="password" type="password" required minLength={8} />
+        </div>
+        <div>
+          <Label htmlFor="confirm">Confirm password</Label>
+          <Input id="confirm" name="confirm" type="password" required minLength={8} />
         </div>
         {error && <p role="alert" className="text-sm text-pomegranate">{error}</p>}
-        <button className="btn-primary w-full" disabled={loading}>
+        <Button className="w-full" disabled={loading}>
           {loading ? "Creating account..." : "Create account"}
-        </button>
+        </Button>
       </form>
       <div className="text-center text-xs uppercase tracking-wide text-ink/50">or</div>
       <GoogleButton />
