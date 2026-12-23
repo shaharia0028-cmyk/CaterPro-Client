@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 import { signUp } from "@/lib/auth-client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +19,10 @@ export default function RegisterForm() {
     e.preventDefault();
     setError("");
     const form = new FormData(e.currentTarget);
-    if (form.get("password") !== form.get("confirm")) return setError("Passwords do not match");
+    if (form.get("password") !== form.get("confirm")) {
+      toast.error("Passwords do not match");
+      return setError("Passwords do not match");
+    }
     setLoading(true);
     // Note: no role is sent. New accounts are always customers (role has input: false on the server).
     const { error } = await signUp.email({
@@ -28,7 +32,11 @@ export default function RegisterForm() {
       ...{ phone: String(form.get("phone")) },
     });
     setLoading(false);
-    if (error) return setError(error.message ?? "Registration failed");
+    if (error) {
+      toast.error(error.message ?? "Registration failed");
+      return setError(error.message ?? "Registration failed");
+    }
+    toast.success("Account created");
     router.push("/dashboard");
     router.refresh();
   }

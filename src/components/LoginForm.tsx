@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { toast } from "sonner";
 import { signIn } from "@/lib/auth-client";
 import GoogleButton from "./GoogleButton";
 
@@ -21,7 +22,11 @@ export default function LoginForm({ next }: { next: string }) {
       password: String(form.get("password")),
     });
     setLoading(false);
-    if (error) return setError(error.message ?? "Login failed");
+    if (error) {
+      toast.error(error.message ?? "Login failed");
+      return setError(error.message ?? "Login failed");
+    }
+    toast.success("Signed in");
     router.push(next);
     router.refresh();
   }
