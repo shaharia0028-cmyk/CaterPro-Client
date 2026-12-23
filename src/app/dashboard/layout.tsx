@@ -70,7 +70,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
           </Link>
           <SignOutButton />
         </header>
-        <div className="flex-1 p-6">{children}</div>
+        <div className="dash-content flex-1 p-4 md:p-6">{children}</div>
         {role === "customer" && <ChatWidget />}
       </div>
     </div>

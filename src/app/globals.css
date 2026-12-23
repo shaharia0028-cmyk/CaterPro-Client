@@ -113,3 +113,7 @@ h1, h2, h3 {
   table.stack td[data-label]::before { content: attr(data-label); display: block; font-size: 0.75rem; opacity: 0.6; }
   table.stack td > div { justify-content: flex-start; }
 }
+
+/* Dashboards use the full width; forms keep their narrower limits */
+.dash-content .max-w-6xl { max-width: 100%; }
+.dash-content .text-ink\/60 { color: color-mix(in srgb, var(--ink) 75%, transparent); }

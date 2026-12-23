@@ -78,7 +78,7 @@ export function RankList({ rows, unit = "bookings" }: { rows: { name: string; va
         <li key={r.name}>
           <div className="flex justify-between gap-2 text-sm">
             <span className="truncate font-medium">{r.name}</span>
-            <span className="shrink-0 text-ink/70">{r.value} {unit}</span>
+            <span className="shrink-0 text-ink/70">{r.value} {r.value === 1 ? unit.replace(/s$/, "") : unit}</span>
           </div>
           <div className="mt-1 h-2 rounded-full bg-linen">
             <div className="h-2 rounded-full bg-cardamom" style={{ width: `${(r.value / max) * 100}%` }} />
