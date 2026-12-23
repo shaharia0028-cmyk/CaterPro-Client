@@ -1,5 +1,6 @@
 import Link from "next/link";
 import SiteFooter from "@/components/site/SiteFooter";
+import { ConfirmHost } from "@/components/ui/confirm";
 import Img from "@/components/site/Img";
 import { serverApi } from "@/lib/api";
 import ChatWidget from "@/components/ChatWidget";
@@ -76,6 +77,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
     </div>
     <div className="relative z-30 [&>footer]:mt-0">
       <SiteFooter />
+      <ConfirmHost />
     </div>
     </>
   );

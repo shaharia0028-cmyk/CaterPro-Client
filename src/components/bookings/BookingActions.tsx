@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -33,8 +34,8 @@ export function CustomerActions({ id, status }: { id: string; status: BookingSta
     <button
       className="btn-outline"
       disabled={loading}
-      onClick={() => {
-        if (!window.confirm("Cancel this booking request?")) return;
+      onClick={async () => {
+        if (!(await confirmDialog("Cancel this booking request?"))) return;
         run(() => clientApi(`/bookings/${id}/cancel`, { method: "PATCH" }), "Booking cancelled");
       }}
     >
@@ -61,7 +62,7 @@ export function ManagerActions({ id, status }: { id: string; status: BookingStat
     return (
       <div className="space-y-3">
         <div className="flex flex-wrap gap-2">
-          <button className="btn-primary" disabled={loading} onClick={() => window.confirm("Accept this booking?") && update("Confirmed")}>
+          <button className="btn-primary" disabled={loading} onClick={async () => (await confirmDialog("Accept this booking?")) && update("Confirmed")}>
             Accept request
           </button>
           <button className="btn-outline" disabled={loading} onClick={() => setRejecting((v) => !v)}>Reject</button>
@@ -86,7 +87,7 @@ export function ManagerActions({ id, status }: { id: string; status: BookingStat
   const next = NEXT[status];
   if (!next) return null;
   return (
-    <button className="btn-primary" disabled={loading} onClick={() => window.confirm(next.confirm) && update(next.to)}>
+    <button className="btn-primary" disabled={loading} onClick={async () => (await confirmDialog(next.confirm)) && update(next.to)}>
       {loading ? "Updating..." : next.label}
     </button>
   );
@@ -144,7 +145,7 @@ export function AdminActions({
               <button
                 className="btn-primary"
                 disabled={loading || note.trim().length < 3}
-                onClick={() => window.confirm("Cancel this booking?") && run(() => clientApi(`/admin/bookings/${id}/cancel`, { method: "PATCH", body: JSON.stringify({ note: note.trim() }) }), "Booking cancelled")}
+                onClick={async () => (await confirmDialog("Cancel this booking?")) && run(() => clientApi(`/admin/bookings/${id}/cancel`, { method: "PATCH", body: JSON.stringify({ note: note.trim() }) }), "Booking cancelled")}
               >
                 Confirm cancellation
               </button>

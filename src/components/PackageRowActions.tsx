@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -42,8 +43,8 @@ export default function PackageRowActions({
       isPublished ? "Package hidden" : "Package published",
     );
 
-  const remove = () => {
-    if (!window.confirm(`Delete "${name}"? Packages that already have bookings are archived instead.`)) return;
+  const remove = async () => {
+    if (!(await confirmDialog(`Delete "${name}"? Packages that already have bookings are archived instead.`))) return;
     run(() => clientApi<{ message?: string }>(role === "manager" ? `/manager/packages/${id}` : `/admin/packages/${id}`, { method: "DELETE" }), "Package deleted");
   };
 

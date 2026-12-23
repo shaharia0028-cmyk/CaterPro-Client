@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { clientApi } from "@/lib/api-client";
@@ -8,7 +9,7 @@ export default function RoleSelect({ userId, name }: { userId: string; name: str
   const router = useRouter();
 
   async function change(role: string) {
-    if (!role || !window.confirm(`Make ${name} ${role === "admin" ? "an Admin" : "a Catering Manager"}?`)) return;
+    if (!role || !(await confirmDialog(`Make ${name} ${role === "admin" ? "an Admin" : "a Catering Manager"}?`))) return;
     try {
       await clientApi(`/admin/users/${userId}/role`, { method: "PATCH", body: JSON.stringify({ role }) });
       toast.success("Role updated");

@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -134,8 +135,8 @@ export default function CategoryManager({ categories }: { categories: CategoryRo
                     </button>
                     <button
                       className="btn-outline px-3 py-1 text-xs text-pomegranate"
-                      onClick={() => {
-                        if (!window.confirm(`Delete "${c.name}"?`)) return;
+                      onClick={async () => {
+                        if (!(await confirmDialog(`Delete "${c.name}"?`))) return;
                         call(`/admin/categories/${c._id}`, "DELETE").catch((e) => toast.error(e.message));
                       }}
                     >

@@ -1,5 +1,6 @@
 "use client";
 
+import { confirmDialog } from "@/components/ui/confirm";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
@@ -12,7 +13,7 @@ export default function ActiveToggle({ userId, isActive, name }: { userId: strin
   async function toggle() {
     const next = !isActive;
     // Built-in confirmation (browser dialogs are fine in the app itself).
-    if (!window.confirm(`${next ? "Activate" : "Deactivate"} ${name}?`)) return;
+    if (!(await confirmDialog(`${next ? "Activate" : "Deactivate"} ${name}?`))) return;
     setLoading(true);
     try {
       await clientApi(`/admin/users/${userId}/active`, {
