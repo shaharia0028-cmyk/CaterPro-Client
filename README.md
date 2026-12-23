@@ -47,3 +47,20 @@ Next.js (App Router) + BetterAuth frontend for the CaterPro catering management 
 ## Reviews and profile
 - Review form appears on a completed, paid booking. Reviews show on the package page and as home page testimonials.
 - `/dashboard/profile`: details, manager business details, change password.
+
+## CaterPro
+CaterPro is a catering service management platform: customers book packages and pay after the service is completed.
+
+- Live site: https://cater-pro-client-eight.vercel.app
+- Server API: https://cater-pro-server-cfzw.vercel.app
+
+## Key features
+- Role-based dashboards for Admin, Catering Manager and Customer
+- Package search, filtering, sorting and booking
+- SSLCommerz payment after service completion
+- AI catering assistant, wishlist, PDF quotation and event calendar
+
+## npm packages
+Dependencies: better-auth, jspdf, mongodb, motion, next, react, react-dom, server-only, sonner, zod
+
+Dev dependencies: @tailwindcss/turbopack, @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, tailwindcss, tsx, typescript

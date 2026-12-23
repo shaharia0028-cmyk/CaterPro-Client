@@ -23,7 +23,7 @@ export default function UserTable({ rows, showBusiness = false }: { rows: UserRo
   }
   return (
     <div className="overflow-x-auto rounded-[var(--radius-card)] border border-parchment bg-white">
-      <table className="w-full text-left text-sm">
+      <table className="stack w-full text-left text-sm">
         <thead className="bg-linen text-xs uppercase tracking-wide text-ink/70">
           <tr>
             <th className="px-4 py-3">Name</th>
@@ -39,13 +39,13 @@ export default function UserTable({ rows, showBusiness = false }: { rows: UserRo
             const active = u.isActive !== false;
             return (
               <tr key={u._id} className="border-t border-parchment">
-                <td className="px-4 py-3 font-medium">
+                <td data-label="Name" className="px-4 py-3 font-medium">
                   <Link href={`/dashboard/admin/users/${u._id}`} className="text-pomegranate underline">{u.name}</Link>
                 </td>
-                <td className="px-4 py-3">{u.email}</td>
-                {showBusiness && <td className="px-4 py-3">{u.businessName ?? "-"}</td>}
-                {showBusiness && <td className="px-4 py-3">{u.packageCount ?? 0}</td>}
-                <td className="px-4 py-3">
+                <td data-label="Email" className="px-4 py-3">{u.email}</td>
+                {showBusiness && <td data-label="Business" className="px-4 py-3">{u.businessName ?? "-"}</td>}
+                {showBusiness && <td data-label="Packages" className="px-4 py-3">{u.packageCount ?? 0}</td>}
+                <td data-label="Status" className="px-4 py-3">
                   <span
                     className={`rounded px-2 py-0.5 text-xs font-semibold ${
                       active ? "bg-cardamom/15 text-cardamom" : "bg-pomegranate/15 text-pomegranate"
@@ -54,7 +54,7 @@ export default function UserTable({ rows, showBusiness = false }: { rows: UserRo
                     {active ? "Active" : "Inactive"}
                   </span>
                 </td>
-                <td className="px-4 py-3 text-right">
+                <td data-label="Action" className="px-4 py-3 text-right">
                   <div className="flex justify-end gap-2">
                     {!showBusiness && <RoleSelect userId={u._id} name={u.name} />}
                     <ActiveToggle userId={u._id} isActive={active} name={u.name} />

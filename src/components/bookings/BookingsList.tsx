@@ -73,7 +73,7 @@ export default async function BookingsList({
       ) : result && result.data.length ? (
         <>
           <div className="overflow-x-auto rounded-[var(--radius-card)] border border-parchment bg-white">
-            <table className="w-full text-left text-sm">
+            <table className="stack w-full text-left text-sm">
               <thead className="bg-linen text-xs uppercase tracking-wide text-ink/70">
                 <tr>
                   <th className="px-4 py-3">Package</th>
@@ -89,19 +89,19 @@ export default async function BookingsList({
               <tbody>
                 {result.data.map((b) => (
                   <tr key={b._id} className="border-t border-parchment align-top">
-                    <td className="px-4 py-3 font-medium">
+                    <td data-label="Package" className="px-4 py-3 font-medium">
                       {b.packageSnapshot.name}
                       {b.flagged && <span className="ml-2 rounded bg-pomegranate/15 px-1.5 py-0.5 text-[10px] font-semibold text-pomegranate">FLAGGED</span>}
                       <div className="text-xs font-normal text-ink/60">{b.eventType}</div>
                     </td>
-                    <td className="px-4 py-3 whitespace-nowrap">{formatDate(b.eventDate)}</td>
-                    <td className="px-4 py-3">{b.guestCount}</td>
-                    <td className="px-4 py-3 whitespace-nowrap">{formatBDT(b.totalAmount)}</td>
-                    <td className="px-4 py-3">
+                    <td data-label="Event date" className="px-4 py-3 whitespace-nowrap">{formatDate(b.eventDate)}</td>
+                    <td data-label="Guests" className="px-4 py-3">{b.guestCount}</td>
+                    <td data-label="Total" className="px-4 py-3 whitespace-nowrap">{formatBDT(b.totalAmount)}</td>
+                    <td data-label={role === "customer" ? "Caterer" : "Customer"} className="px-4 py-3">
                       {role === "customer" ? (b.manager?.businessName ?? b.manager?.name ?? "-") : (b.customer?.name ?? "-")}
                     </td>
-                    <td className="px-4 py-3"><BookingBadge status={b.bookingStatus} /></td>
-                    <td className="px-4 py-3"><PaymentBadge status={b.paymentStatus} /></td>
+                    <td data-label="Status" className="px-4 py-3"><BookingBadge status={b.bookingStatus} /></td>
+                    <td data-label="Payment" className="px-4 py-3"><PaymentBadge status={b.paymentStatus} /></td>
                     <td className="px-4 py-3 text-right">
                       <Link href={`${basePath}/${b._id}`} className="font-semibold text-pomegranate underline">View</Link>
                     </td>

@@ -66,7 +66,7 @@ export default async function PaymentsList({
       ) : result && result.data.length ? (
         <>
           <div className="overflow-x-auto rounded-[var(--radius-card)] border border-parchment bg-white">
-            <table className="w-full text-left text-sm">
+            <table className="stack w-full text-left text-sm">
               <thead className="bg-linen text-xs uppercase tracking-wide text-ink/70">
                 <tr>
                   <th className="px-4 py-3">Date</th>
@@ -80,17 +80,17 @@ export default async function PaymentsList({
               <tbody>
                 {result.data.map((p) => (
                   <tr key={p._id} className="border-t border-parchment align-top">
-                    <td className="px-4 py-3 whitespace-nowrap">{formatDateTime(p.paidAt ?? p.createdAt)}</td>
-                    <td className="px-4 py-3">
+                    <td data-label="Date" className="px-4 py-3 whitespace-nowrap">{formatDateTime(p.paidAt ?? p.createdAt)}</td>
+                    <td data-label="Booking" className="px-4 py-3">
                       <Link href={`${bookingsBase}/${p.bookingId}`} className="font-medium text-pomegranate underline">
                         {p.booking?.packageSnapshot?.name ?? "Booking"}
                       </Link>
                       {p.booking?.eventDate && <div className="text-xs text-ink/60">Event {formatDate(p.booking.eventDate)}</div>}
                     </td>
-                    {role !== "customer" && <td className="px-4 py-3">{p.customer?.name ?? "-"}</td>}
-                    <td className="px-4 py-3 whitespace-nowrap">{formatBDT(p.amount)}</td>
-                    <td className="px-4 py-3 font-mono text-xs">{p.transactionId}</td>
-                    <td className="px-4 py-3">
+                    {role !== "customer" && <td data-label="Customer" className="px-4 py-3">{p.customer?.name ?? "-"}</td>}
+                    <td data-label="Amount" className="px-4 py-3 whitespace-nowrap">{formatBDT(p.amount)}</td>
+                    <td data-label="Transaction" className="px-4 py-3 font-mono text-xs">{p.transactionId}</td>
+                    <td data-label="Status" className="px-4 py-3">
                       <PaymentBadge status={p.status} />
                       {p.note && <div className="mt-1 max-w-[16rem] text-xs text-ink/60">{p.note}</div>}
                     </td>

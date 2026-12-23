@@ -19,7 +19,7 @@ export default function RecentBookings({ rows, role, base }: { rows: RecentRow[]
   if (!rows.length) return <p className="py-6 text-center text-sm text-ink/60">No bookings yet.</p>;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
+      <table className="stack w-full text-left text-sm">
         <thead className="text-xs uppercase tracking-wide text-ink/60">
           <tr>
             <th className="py-2 pr-3">Package</th>
@@ -34,12 +34,12 @@ export default function RecentBookings({ rows, role, base }: { rows: RecentRow[]
         <tbody>
           {rows.map((b) => (
             <tr key={b._id} className="border-t border-parchment">
-              <td className="py-2 pr-3 font-medium">{b.packageSnapshot.name}</td>
-              <td className="py-2 pr-3 whitespace-nowrap">{formatDate(b.eventDate)}</td>
-              <td className="py-2 pr-3">{role === "customer" ? (b.manager?.businessName ?? b.manager?.name ?? "-") : (b.customer?.name ?? "-")}</td>
-              <td className="py-2 pr-3 whitespace-nowrap">{formatBDT(b.totalAmount)}</td>
-              <td className="py-2 pr-3"><BookingBadge status={b.bookingStatus} /></td>
-              <td className="py-2 pr-3"><PaymentBadge status={b.paymentStatus} /></td>
+              <td data-label="Package" className="py-2 pr-3 font-medium">{b.packageSnapshot.name}</td>
+              <td data-label="Date" className="py-2 pr-3 whitespace-nowrap">{formatDate(b.eventDate)}</td>
+              <td data-label={role === "customer" ? "Caterer" : "Customer"} className="py-2 pr-3">{role === "customer" ? (b.manager?.businessName ?? b.manager?.name ?? "-") : (b.customer?.name ?? "-")}</td>
+              <td data-label="Total" className="py-2 pr-3 whitespace-nowrap">{formatBDT(b.totalAmount)}</td>
+              <td data-label="Status" className="py-2 pr-3"><BookingBadge status={b.bookingStatus} /></td>
+              <td data-label="Payment" className="py-2 pr-3"><PaymentBadge status={b.paymentStatus} /></td>
               <td className="py-2 text-right"><Link href={`${base}/${b._id}`} className="font-semibold text-pomegranate underline">View</Link></td>
             </tr>
           ))}
