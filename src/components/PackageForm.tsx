@@ -46,8 +46,8 @@ const nextKey = () => `item-${++counter}`;
 export default function PackageForm({
   categories,
   initial = EMPTY_PACKAGE,
-  packageId,
-}: {
+  packageId, base = "/manager" }: {
+  base?: "/manager" | "/admin";
   categories: Pick<Category, "_id" | "name">[];
   initial?: PackageFormValues;
   packageId?: string; // present when editing
@@ -104,12 +104,12 @@ export default function PackageForm({
       isPublished: v.isPublished,
     };
     try {
-      await clientApi(packageId ? `/manager/packages/${packageId}` : "/manager/packages", {
+      await clientApi(packageId ? `${base}/packages/${packageId}` : "/manager/packages", {
         method: packageId ? "PATCH" : "POST",
         body: JSON.stringify(payload),
       });
       toast.success(packageId ? "Package updated" : "Package created");
-      router.push("/dashboard/manager/packages");
+      router.push(`/dashboard${base}/packages`);
       router.refresh();
     } catch (err) {
       if (err instanceof ApiClientError) setErrors(err.fieldErrors);
@@ -227,7 +227,7 @@ export default function PackageForm({
 
       <div className="flex gap-3">
         <button className="btn-primary" disabled={loading}>{loading ? "Saving..." : packageId ? "Save changes" : "Create package"}</button>
-        <button type="button" className="btn-outline" onClick={() => router.push("/dashboard/manager/packages")}>Cancel</button>
+        <button type="button" className="btn-outline" onClick={() => router.push(`/dashboard${base}/packages`)}>Cancel</button>
       </div>
     </form>
   );

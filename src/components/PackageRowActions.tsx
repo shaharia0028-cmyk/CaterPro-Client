@@ -49,7 +49,7 @@ export default function PackageRowActions({
 
   return (
     <div className="flex flex-wrap justify-end gap-2">
-      {role === "manager" && <Link href={`/dashboard/manager/packages/${id}/edit`} className="btn-outline px-3 py-1 text-xs">Edit</Link>}
+      <Link href={`/dashboard/${role}/packages/${id}/edit`} className="btn-outline px-3 py-1 text-xs">Edit</Link>
       <button className="btn-outline px-3 py-1 text-xs" onClick={togglePublish} disabled={loading}>
         {isPublished ? "Unpublish" : "Publish"}
       </button>

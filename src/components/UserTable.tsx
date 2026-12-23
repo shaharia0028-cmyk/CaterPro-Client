@@ -1,3 +1,4 @@
+import Link from "next/link";
 import ActiveToggle from "./ActiveToggle";
 import RoleSelect from "./RoleSelect";
 
@@ -38,7 +39,9 @@ export default function UserTable({ rows, showBusiness = false }: { rows: UserRo
             const active = u.isActive !== false;
             return (
               <tr key={u._id} className="border-t border-parchment">
-                <td className="px-4 py-3 font-medium">{u.name}</td>
+                <td className="px-4 py-3 font-medium">
+                  <Link href={`/dashboard/admin/users/${u._id}`} className="text-pomegranate underline">{u.name}</Link>
+                </td>
                 <td className="px-4 py-3">{u.email}</td>
                 {showBusiness && <td className="px-4 py-3">{u.businessName ?? "-"}</td>}
                 {showBusiness && <td className="px-4 py-3">{u.packageCount ?? 0}</td>}
