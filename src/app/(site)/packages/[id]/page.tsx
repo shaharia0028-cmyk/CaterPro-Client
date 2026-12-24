@@ -43,8 +43,8 @@ export default async function PackageDetailsPage({ params }: PageProps<"/package
   const cta: BookCta = !session
     ? { label: "Sign in to book", href: `/login?next=${encodeURIComponent(bookPath)}` }
     : role === "customer"
-      ? { label: "Request this package", href: bookPath }
-      : { label: "Request this package", note: "Only customer accounts can send booking requests." };
+      ? { label: "Book This Package", href: bookPath }
+      : { label: "Book This Package", note: "Only customer accounts can send booking requests." };
 
   const wishlist =
     session && role === "customer"

@@ -39,7 +39,7 @@ export default async function AdminOverview() {
   return (
     <section className="mx-auto max-w-6xl space-y-6">
       <h1 className="text-3xl font-semibold">Platform overview</h1>
-      <AwaitingBanner count={s.awaitingPayment.count} amount={s.awaitingPayment.amount} href="/dashboard/admin/bookings?status=Completed" who="other" />
+      <AwaitingBanner count={s.awaitingPayment.count} amount={s.awaitingPayment.amount} href="/dashboard/admin/bookings?awaitingPayment=true" who="other" />
       {s.flaggedBookings > 0 && (
         <p className="rounded-[var(--radius-card)] border border-pomegranate/40 bg-pomegranate/10 p-4 text-sm text-pomegranate">
           <strong>{s.flaggedBookings} flagged {s.flaggedBookings === 1 ? "booking needs" : "bookings need"} attention.</strong>{" "}

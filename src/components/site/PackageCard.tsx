@@ -22,6 +22,8 @@ export default function PackageCard({ p }: { p: PackageListItem }) {
         </h3>
         {caterer && <p className="mt-0.5 text-xs text-ink/60">by {caterer}</p>}
 
+        {p.description && <p className="mt-2 line-clamp-2 text-sm text-ink/70">{p.description}</p>}
+
         <div className="leader mt-3 text-sm">
           <span>Per person</span>
           <span className="leader-dots" />

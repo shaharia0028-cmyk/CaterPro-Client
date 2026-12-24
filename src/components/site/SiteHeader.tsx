@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Logo from "./Logo";
 import UserMenu from "./UserMenu";
 import { dashboardPath, getSession } from "@/lib/session";
 
@@ -24,7 +25,7 @@ export default async function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-parchment bg-paper/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link href="/" className="font-serif text-2xl font-semibold text-pomegranate">CaterPro</Link>
+        <Link href="/" className="text-pomegranate"><Logo /></Link>
         <nav className="hidden items-center gap-6 md:flex" aria-label="Main">
           {LINKS.map((l) => (
             <Link key={l.href} href={l.href} className="text-sm font-medium hover:text-pomegranate">{l.label}</Link>

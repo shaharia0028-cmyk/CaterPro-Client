@@ -1,13 +1,15 @@
+import Pagination from "@/components/Pagination";
 import PackageCard from "@/components/site/PackageCard";
 import { publicGet } from "@/lib/public-api";
 import { requireRole } from "@/lib/session";
-import type { PackageListItem } from "@/lib/types";
+import type { Pagination as PageInfo, PackageListItem } from "@/lib/types";
 
-export default async function CustomerPackagesPage({ searchParams }: { searchParams: Promise<{ search?: string }> }) {
+export default async function CustomerPackagesPage({ searchParams }: { searchParams: Promise<{ search?: string; page?: string }> }) {
   await requireRole("customer");
-  const { search } = await searchParams;
-  const qs = search ? `?search=${encodeURIComponent(search)}` : "";
-  const { data } = await publicGet<{ data: PackageListItem[] }>(`/packages${qs}`, 60);
+  const { search, page } = await searchParams;
+  const qs = new URLSearchParams({ page: String(Number(page) || 1) });
+  if (search) qs.set("search", search);
+  const { data, pagination } = await publicGet<{ data: PackageListItem[]; pagination: PageInfo }>(`/packages?${qs}`, 60);
 
   return (
     <section className="mx-auto max-w-6xl">
@@ -23,6 +25,7 @@ export default async function CustomerPackagesPage({ searchParams }: { searchPar
           {data.map((p) => <PackageCard key={p._id} p={p} />)}
         </div>
       )}
+      <Pagination basePath="/dashboard/customer/packages" params={{ search }} page={pagination.page} totalPages={pagination.totalPages} />
       <a href="/packages" className="mt-6 inline-block text-sm font-semibold text-pomegranate underline">All packages with filters and sorting</a>
     </section>
   );

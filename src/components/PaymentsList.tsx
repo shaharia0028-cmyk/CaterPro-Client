@@ -3,11 +3,11 @@ import Pagination from "@/components/Pagination";
 import { PaymentBadge } from "@/components/bookings/StatusBadge";
 import { serverApi } from "@/lib/api";
 import { formatBDT, formatDate, formatDateTime } from "@/lib/format";
-import type { PaymentItem, Pagination as PageInfo } from "@/lib/types";
+import type { BookingListItem, PaymentItem, Pagination as PageInfo } from "@/lib/types";
 
 type Role = "customer" | "manager" | "admin";
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-const STATUSES = ["Paid", "Pending", "Failed", "Refunded"];
+const STATUSES = ["Paid", "Pending", "Failed"];
 
 export default async function PaymentsList({
   role,
@@ -31,6 +31,20 @@ export default async function PaymentsList({
     error = (e as Error).message;
   }
 
+  // Managers also see completed events that are still unpaid.
+  let awaiting: { total: { count: number; amount: number }; rows: BookingListItem[] } | null = null;
+  if (role === "manager") {
+    try {
+      const [dash, list] = await Promise.all([
+        serverApi<{ data: { stats: { awaitingPayment: { count: number; amount: number } } } }>("/dashboard/manager"),
+        serverApi<{ data: BookingListItem[] }>("/bookings?awaitingPayment=true&limit=50"),
+      ]);
+      awaiting = { total: dash.data.stats.awaitingPayment, rows: list.data };
+    } catch {
+      awaiting = null;
+    }
+  }
+
   const title = role === "admin" ? "Transactions" : "Payments";
   const bookingsBase = `/dashboard/${role}/bookings`;
 
@@ -49,6 +63,24 @@ export default async function PaymentsList({
             <p className="text-xs uppercase tracking-wide text-ink/60">Successful transactions</p>
             <p className="font-serif text-3xl font-semibold text-cardamom">{result.summary.paidCount}</p>
           </div>
+        </div>
+      )}
+
+      {awaiting && awaiting.total.count > 0 && (
+        <div className="mt-4 rounded-[var(--radius-card)] border border-saffron bg-saffron/15 p-4 text-sm">
+          <p className="font-semibold">
+            Awaiting payment: {formatBDT(awaiting.total.amount)} from {awaiting.total.count} completed {awaiting.total.count === 1 ? "event" : "events"}
+          </p>
+          <ul className="mt-2 space-y-1">
+            {awaiting.rows.map((b) => (
+              <li key={b._id} className="flex flex-wrap justify-between gap-2">
+                <Link href={`${bookingsBase}/${b._id}`} className="text-pomegranate underline">
+                  {b.packageSnapshot.name} · {b.customer?.name ?? "-"} · {formatDate(b.eventDate)}
+                </Link>
+                <span>{formatBDT(b.totalAmount)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
@@ -72,6 +104,7 @@ export default async function PaymentsList({
                   <th className="px-4 py-3">Date</th>
                   <th className="px-4 py-3">Booking</th>
                   {role !== "customer" && <th className="px-4 py-3">Customer</th>}
+                  {role === "admin" && <th className="px-4 py-3">Caterer</th>}
                   <th className="px-4 py-3">Amount</th>
                   <th className="px-4 py-3">Transaction</th>
                   <th className="px-4 py-3">Status</th>
@@ -88,6 +121,7 @@ export default async function PaymentsList({
                       {p.booking?.eventDate && <div className="text-xs text-ink/60">Event {formatDate(p.booking.eventDate)}</div>}
                     </td>
                     {role !== "customer" && <td data-label="Customer" className="px-4 py-3">{p.customer?.name ?? "-"}</td>}
+                    {role === "admin" && <td data-label="Caterer" className="px-4 py-3">{p.manager?.businessName ?? p.manager?.name ?? "-"}</td>}
                     <td data-label="Amount" className="px-4 py-3 whitespace-nowrap">{formatBDT(p.amount)}</td>
                     <td data-label="Transaction" className="px-4 py-3 font-mono text-xs">
                       {p.transactionId}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CONTACT } from "./contact";
+import Logo from "./Logo";
 import Newsletter from "./Newsletter";
 
 export default function SiteFooter() {
@@ -7,7 +8,7 @@ export default function SiteFooter() {
     <footer className="mt-16 bg-cardamom text-paper">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-serif text-2xl font-semibold">CaterPro</p>
+          <Logo />
           <p className="mt-2 max-w-xs text-sm text-paper/75">
             Find trusted caterers, book your event, and pay only after the service is delivered.
           </p>

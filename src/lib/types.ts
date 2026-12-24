@@ -90,6 +90,7 @@ export interface PaymentItem {
   note?: string;
   booking?: { packageSnapshot?: { name?: string }; eventDate?: string; eventType?: string };
   customer?: { name?: string; email?: string };
+  manager?: { name?: string; businessName?: string };
 }
 
 export interface ReviewItem {

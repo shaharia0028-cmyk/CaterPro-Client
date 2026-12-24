@@ -93,6 +93,37 @@ export function ManagerActions({ id, status }: { id: string; status: BookingStat
   );
 }
 
+export function ReportIssue({ id }: { id: string }) {
+  const { loading, run } = useAction();
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState("");
+
+  return (
+    <div className="space-y-2">
+      <button className="text-sm text-pomegranate underline" onClick={() => setOpen((v) => !v)}>Report an issue</button>
+      {open && (
+        <div className="space-y-2 rounded-[var(--radius-card)] border border-parchment bg-linen p-3">
+          <label htmlFor="issue" className="block text-sm font-medium">What went wrong? The admin will review it.</label>
+          <textarea id="issue" value={reason} onChange={(e) => setReason(e.target.value)} rows={3} maxLength={300} className="field" />
+          <button
+            className="btn-primary"
+            disabled={loading || reason.trim().length < 5}
+            onClick={async () => {
+              const ok = await run(
+                () => clientApi(`/bookings/${id}/report`, { method: "PATCH", body: JSON.stringify({ reason: reason.trim() }) }),
+                "Report sent to the admin",
+              );
+              if (ok) setOpen(false);
+            }}
+          >
+            Send report
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function AdminActions({
   id,
   status,

@@ -128,6 +128,7 @@ export default async function Home() {
                   href={`/packages?category=${c._id}`}
                   className="block h-full rounded-[var(--radius-card)] border border-parchment bg-linen p-5 transition hover:-translate-y-1 hover:border-pomegranate hover:shadow-md"
                 >
+                  {c.image && <Img src={c.image} alt="" className="mb-3 aspect-[16/9] w-full rounded object-cover" />}
                   <h3 className="text-xl font-semibold text-cardamom">{c.name}</h3>
                   {c.description && <p className="mt-1 line-clamp-2 text-sm text-ink/70">{c.description}</p>}
                   <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-pomegranate">

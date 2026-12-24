@@ -120,7 +120,8 @@ export function PasswordForm() {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setError("");
-    const f = new FormData(e.currentTarget);
+    const form = e.currentTarget; // currentTarget is null after await
+    const f = new FormData(form);
     const current = String(f.get("current"));
     const next = String(f.get("next"));
     if (next.length < 8) return setError("New password must be at least 8 characters");
@@ -130,7 +131,7 @@ export function PasswordForm() {
     setLoading(false);
     if (err) return setError(err.message ?? "Could not change password");
     toast.success("Password changed");
-    e.currentTarget.reset();
+    form.reset();
   }
 
   return (

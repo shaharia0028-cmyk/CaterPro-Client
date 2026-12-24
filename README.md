@@ -23,7 +23,7 @@ Next.js (App Router) + BetterAuth frontend for the CaterPro catering management 
 - `/` home: hero search, featured packages, occasions, how it works
 - `/packages` backend filtered list (search, category, price, guests, sort, pagination)
 - `/packages/[id]` printed-menu details with a live guest estimator
-- The "Request this package" button goes to `/book/[id]` (booking form, built next). Signed-out visitors are sent to sign in first.
+- The "Book This Package" button goes to `/book/[id]` (booking form). Signed-out visitors are sent to sign in first.
 
 ## Bookings
 - `/book/[id]` booking request form (customers only)
@@ -61,7 +61,7 @@ CaterPro is a catering service management platform: customers book packages and 
 - AI catering assistant, wishlist, PDF quotation and event calendar
 
 ## npm packages
-Dependencies: @radix-ui/react-label, @radix-ui/react-slot, class-variance-authority, clsx, tailwind-merge, better-auth, jspdf, mongodb, motion, next, react, react-dom, server-only, sonner, zod
+Dependencies: @radix-ui/react-alert-dialog, @vercel/functions, @radix-ui/react-label, @radix-ui/react-slot, class-variance-authority, clsx, tailwind-merge, better-auth, jspdf, mongodb, motion, next, react, react-dom, server-only, sonner, zod
 
 Dev dependencies: @tailwindcss/turbopack, @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, tailwindcss, tsx, typescript
 

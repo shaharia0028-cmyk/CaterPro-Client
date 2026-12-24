@@ -31,10 +31,19 @@ export default async function PackagesTable({
 }) {
   const search = first(searchParams.search);
   const status = first(searchParams.status);
+  const category = role === "admin" ? first(searchParams.category) : undefined;
+  const manager = role === "admin" ? first(searchParams.manager) : undefined;
   const page = Number(first(searchParams.page)) || 1;
   const qs = new URLSearchParams({ page: String(page) });
   if (search) qs.set("search", search);
   if (status) qs.set("status", status);
+  if (category) qs.set("category", category);
+  if (manager) qs.set("manager", manager);
+
+  type Option = { _id: string; name: string; businessName?: string };
+  const options = async (path: string) => (await serverApi<{ data: Option[] }>(path).catch(() => ({ data: [] as Option[] }))).data;
+  const [categories, managers] =
+    role === "admin" ? await Promise.all([options("/admin/categories"), options("/admin/managers?limit=50")]) : [[], []];
 
   let result: { data: Row[]; pagination: PageInfo } | null = null;
   let error = "";
@@ -61,6 +70,18 @@ export default async function PackagesTable({
           <option value="published">Published</option>
           <option value="draft">Draft</option>
         </select>
+        {role === "admin" && (
+          <>
+            <select name="category" defaultValue={category ?? ""} className="field w-auto" aria-label="Filter by category">
+              <option value="">All categories</option>
+              {categories.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
+            </select>
+            <select name="manager" defaultValue={manager ?? ""} className="field w-auto" aria-label="Filter by caterer">
+              <option value="">All caterers</option>
+              {managers.map((m) => <option key={m._id} value={m._id}>{m.businessName ?? m.name}</option>)}
+            </select>
+          </>
+        )}
         <button className="btn-primary">Filter</button>
         <Link href={basePath} className="btn-outline">Clear</Link>
       </form>
@@ -89,7 +110,7 @@ export default async function PackagesTable({
                     <td className="col-span-2 px-4 py-3 md:min-w-64">
                       <div className="flex items-center gap-3">
                         {p.image && <Img src={p.image} alt="" className="h-12 w-16 rounded object-cover" />}
-                        <Link href={`/packages/${p._id}`} className="font-medium hover:text-pomegranate">{p.name}</Link>
+                        <Link href={`/dashboard/${role}/packages/${p._id}/edit`} className="font-medium hover:text-pomegranate">{p.name}</Link>
                       </div>
                     </td>
                     <td className="px-4 py-2 max-md:before:block max-md:before:text-xs max-md:before:text-ink/60 max-md:before:content-['Category']">{p.category?.name ?? "-"}</td>
@@ -108,7 +129,7 @@ export default async function PackagesTable({
               </tbody>
             </table>
           </div>
-          <Pagination basePath={basePath} params={{ search, status }} page={result.pagination.page} totalPages={result.pagination.totalPages} />
+          <Pagination basePath={basePath} params={{ search, status, category, manager }} page={result.pagination.page} totalPages={result.pagination.totalPages} />
         </>
       ) : (
         <div className="rounded-[var(--radius-card)] border border-dashed border-parchment p-12 text-center">

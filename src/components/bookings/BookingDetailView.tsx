@@ -7,7 +7,7 @@ import { FOOD_CATEGORIES, type BookingDetail } from "@/lib/types";
 import PayButton from "@/components/PayButton";
 import ReviewForm from "@/components/ReviewForm";
 import Stars from "@/components/Stars";
-import { AdminActions, CustomerActions, ManagerActions } from "./BookingActions";
+import { AdminActions, CustomerActions, ManagerActions, ReportIssue } from "./BookingActions";
 import CourseTracker from "./CourseTracker";
 import QuotationButton from "./QuotationButton";
 import { BookingBadge, PaymentBadge } from "./StatusBadge";
@@ -125,6 +125,7 @@ export default async function BookingDetailView({ role, id, backHref }: { role: 
       <div className="mt-6">
         {role === "customer" && <CustomerActions id={b._id} status={b.bookingStatus} />}
         {role === "manager" && <ManagerActions id={b._id} status={b.bookingStatus} />}
+        {role !== "admin" && !b.flagged && <div className="mt-3"><ReportIssue id={b._id} /></div>}
         {role === "admin" && (
           <AdminActions id={b._id} status={b.bookingStatus} paid={b.paymentStatus === "Paid"} flagged={!!b.flagged} />
         )}
