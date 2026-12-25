@@ -4,7 +4,7 @@ Next.js (App Router) + BetterAuth frontend for the CaterPro catering management 
 
 ## Setup
 1. `npm install`
-2. Copy `.env.example` to `.env.local` and fill in the values.
+2. Create `.env.local` (never commit it) with: `BETTER_AUTH_URL`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_API_URL`, `BETTER_AUTH_SECRET`, `MONGODB_URI`, `DB_NAME`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME`, `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET`, `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`.
 3. `npm run dev`
 4. Create the admin once: `npm run seed:admin`
 

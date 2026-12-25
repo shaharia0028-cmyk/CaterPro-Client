@@ -4,6 +4,7 @@ import { ConfirmHost } from "@/components/ui/confirm";
 import Img from "@/components/site/Img";
 import { serverApi } from "@/lib/api";
 import ChatWidget from "@/components/ChatWidget";
+import Logo from "@/components/site/Logo";
 import DashboardNav, { type NavItem } from "@/components/DashboardNav";
 import NotificationBell from "@/components/NotificationBell";
 import SignOutButton from "@/components/SignOutButton";
@@ -50,7 +51,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
     <>
     <div className="flex min-h-screen flex-col md:flex-row">
       <aside className="bg-pomegranate p-4 text-paper md:sticky md:top-0 md:h-screen md:w-60 md:shrink-0 md:self-start md:overflow-y-auto">
-        <Link href="/" className="mb-4 block font-serif text-2xl font-semibold">CaterPro</Link>
+        <Link href="/" className="mb-4 block"><Logo /></Link>
         <DashboardNav items={NAV[role]} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col">

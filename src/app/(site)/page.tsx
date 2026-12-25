@@ -201,10 +201,10 @@ export default async function Home() {
       <section className="mx-auto max-w-6xl px-4 pt-14">
         <Reveal>
           <div className="rounded-[var(--radius-card)] bg-pomegranate p-10 text-center text-paper">
-            <h2 className="text-3xl font-semibold">Planning an event?</h2>
-            <p className="mx-auto mt-2 max-w-md text-paper/80">Pick a package, send your date, and let the caterer take it from there.</p>
-            <Link href="/packages" className="mt-5 inline-flex rounded-[var(--radius-card)] bg-saffron px-6 py-3 font-semibold text-ink hover:brightness-95">
-              Explore packages
+            <h2 className="text-3xl font-semibold">Run a catering business?</h2>
+            <p className="mx-auto mt-2 max-w-md text-paper/80">Join CaterPro as a catering partner to publish your packages and manage bookings in one place.</p>
+            <Link href="/contact" className="mt-5 inline-flex rounded-[var(--radius-card)] bg-saffron px-6 py-3 font-semibold text-ink hover:brightness-95">
+              Become a catering partner
             </Link>
           </div>
         </Reveal>

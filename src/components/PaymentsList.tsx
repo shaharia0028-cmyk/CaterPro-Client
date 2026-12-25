@@ -7,7 +7,7 @@ import type { BookingListItem, PaymentItem, Pagination as PageInfo } from "@/lib
 
 type Role = "customer" | "manager" | "admin";
 const first = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v);
-const STATUSES = ["Paid", "Pending", "Failed"];
+const STATUSES = ["Paid", "Pending", "Failed", "Refunded"];
 
 export default async function PaymentsList({
   role,
@@ -106,6 +106,7 @@ export default async function PaymentsList({
                   {role !== "customer" && <th className="px-4 py-3">Customer</th>}
                   {role === "admin" && <th className="px-4 py-3">Caterer</th>}
                   <th className="px-4 py-3">Amount</th>
+                  <th className="px-4 py-3">Method</th>
                   <th className="px-4 py-3">Transaction</th>
                   <th className="px-4 py-3">Status</th>
                 </tr>
@@ -123,6 +124,7 @@ export default async function PaymentsList({
                     {role !== "customer" && <td data-label="Customer" className="px-4 py-3">{p.customer?.name ?? "-"}</td>}
                     {role === "admin" && <td data-label="Caterer" className="px-4 py-3">{p.manager?.businessName ?? p.manager?.name ?? "-"}</td>}
                     <td data-label="Amount" className="px-4 py-3 whitespace-nowrap">{formatBDT(p.amount)}</td>
+                    <td data-label="Method" className="px-4 py-3">{p.gateway === "sslcommerz" ? "SSLCommerz" : p.gateway}</td>
                     <td data-label="Transaction" className="px-4 py-3 font-mono text-xs">
                       {p.transactionId}
                       <details className="mt-1 font-sans">
